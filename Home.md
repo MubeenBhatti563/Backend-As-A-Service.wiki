@@ -1,4 +1,53 @@
-# BaaS Platform — Development Roadmap
+# BaaS Platform — Foundation and Development Roadmap
+
+> A living reference for the platform’s proposed architecture, engineering principles, and implementation sequence. This page describes plans and recommendations; it does not imply that every listed feature has already been implemented.
+
+## Contents
+
+<details>
+<summary>Show the roadmap contents</summary>
+
+1. [Project Overview](#1-project-overview)
+2. [Technology Stack](#2-technology-stack)
+3. [Technologies to Defer](#3-technologies-not-required-initially)
+4. [High-Level Architecture](#4-high-level-architecture)
+5. [Development Principles](#5-development-principles)
+6. [Phase 1 — Product Definition](#6-phase-1--product-definition)
+7. [Phase 2 — Repository Setup](#7-phase-2--repository-setup)
+8. [Project Structure](#8-project-structure)
+9. [Documentation Structure](#9-documentation-structure)
+10. [Architecture Decision Records](#10-architecture-decision-records)
+11. [Phase 3 — Architecture Design](#11-phase-3--architecture-design)
+12. [Domain Model](#12-domain-model)
+13. [Entity Relationship Diagram](#13-entity-relationship-diagram)
+14. [Authentication Architecture](#14-authentication-architecture)
+15. [Multi-Tenancy](#15-multi-tenancy)
+16. [Platform and Customer Data](#16-important-database-separation)
+17. [ORM Strategy](#17-orm-strategy)
+18. [Phase 4 — Infrastructure Foundation](#18-phase-4--infrastructure-foundation)
+19. [Environment Configuration](#19-environment-configuration)
+20. [Phase 5 — Code Quality](#20-phase-5--code-quality)
+21. [Git Conventions](#21-git-conventions)
+22. [Phase 6 — Testing and Quality](#22-phase-6--testing-and-quality)
+23. [Tenant Isolation Testing](#23-tenant-isolation-testing)
+24. [Audit Logging](#24-audit-logging)
+25. [Observability](#25-observability)
+26. [CI Pipeline](#26-ci-pipeline)
+27. [Phase 7 — Feature Development](#27-phase-7--feature-development)
+28. [Workspace Management](#28-feature-2--workspace-management)
+29. [Database Management](#29-feature-3--database-management)
+30. [Automatic REST API Generation](#30-feature-4--automatic-rest-api-generation)
+31. [Realtime](#31-feature-5--realtime)
+32. [File Storage](#32-feature-6--file-storage)
+33. [Server-Side Functions](#33-feature-7--server-side-functions)
+34. [Monitoring and Usage](#34-feature-8--monitoring-and-usage)
+35. [AI Backend Assistant](#35-feature-9--ai-backend-assistant)
+36. [Recommended Feature Order](#36-recommended-feature-order)
+37. [Final Development Roadmap](#37-final-development-roadmap)
+38. [Core Development Rule](#38-core-development-rule)
+39. [Architecture Goal](#39-architecture-goal)
+
+</details>
 
 ## 1. Project Overview
 
@@ -24,7 +73,7 @@ The goal is to build a clean, maintainable architecture that can scale later wit
 
 ---
 
-# 2. Technology Stack
+## 2. Technology Stack
 
 | Area                | Technology                    | Purpose                                 |
 | ------------------- | ----------------------------- | --------------------------------------- |
@@ -58,7 +107,7 @@ The goal is to build a clean, maintainable architecture that can scale later wit
 
 ---
 
-# 3. Technologies Not Required Initially
+## 3. Technologies Not Required Initially
 
 The project should avoid adding technologies simply because they are associated with large-scale systems.
 
@@ -82,7 +131,7 @@ The objective is to demonstrate an understanding of scalable architecture withou
 
 ---
 
-# 4. High-Level Architecture
+## 4. High-Level Architecture
 
 ```text
                     ┌─────────────────────┐
@@ -126,7 +175,7 @@ The objective is to demonstrate an understanding of scalable architecture withou
 
 ---
 
-# 5. Development Principles
+## 5. Development Principles
 
 The project should follow these principles:
 
@@ -163,11 +212,11 @@ Commit
 
 ---
 
-# 6. Phase 1 — Product Definition
+## 6. Phase 1 — Product Definition
 
 Before implementing major functionality, define the product.
 
-## Tasks
+### Tasks
 
 * [ ] Define the exact problem
 * [ ] Define target users
@@ -178,7 +227,7 @@ Before implementing major functionality, define the product.
 * [ ] Define project limitations
 * [ ] Define FYP scope
 
-## Example User Journey
+### Example User Journey
 
 ```text
 Developer registers
@@ -204,9 +253,9 @@ The purpose of this phase is to prevent **feature creep**.
 
 ---
 
-# 7. Phase 2 — Repository Setup
+## 7. Phase 2 — Repository Setup
 
-## Repository
+### Repository
 
 Recommended repository name:
 
@@ -220,7 +269,7 @@ Avoid unclear names such as:
 my-fyp-final-final
 ```
 
-## Initial Tasks
+### Initial Tasks
 
 * [ ] Create GitHub repository
 * [ ] Clone repository
@@ -234,7 +283,7 @@ my-fyp-final-final
 
 ---
 
-# 8. Project Structure
+## 8. Project Structure
 
 The project should initially use a simple multi-directory structure rather than a monorepo.
 
@@ -265,7 +314,7 @@ A monorepo should only be considered later if shared packages genuinely become n
 
 ---
 
-# 9. Documentation Structure
+## 9. Documentation Structure
 
 The `docs/` directory is the project's long-term architectural memory.
 
@@ -310,7 +359,7 @@ Documentation should evolve together with the system.
 
 ---
 
-# 10. Architecture Decision Records
+## 10. Architecture Decision Records
 
 An **ADR (Architecture Decision Record)** records important architectural decisions.
 
@@ -323,9 +372,9 @@ Alternatives considered
 Consequences
 ```
 
-## Example
+### Example
 
-### ADR-003: Use PostgreSQL
+#### ADR-003: Use PostgreSQL
 
 **Decision**
 
@@ -355,11 +404,11 @@ Use PostgreSQL as the primary relational database.
 
 ---
 
-# 11. Phase 3 — Architecture Design
+## 11. Phase 3 — Architecture Design
 
 Before implementing complex features, define the architecture.
 
-## Tasks
+### Tasks
 
 * [ ] Define domain model
 * [ ] Define entity relationships
@@ -375,7 +424,7 @@ Before implementing complex features, define the architecture.
 
 ---
 
-# 12. Domain Model
+## 12. Domain Model
 
 Do not immediately create Prisma models.
 
@@ -405,7 +454,7 @@ The relationships should be understood before implementing the database schema.
 
 ---
 
-# 13. Entity Relationship Diagram
+## 13. Entity Relationship Diagram
 
 The ERD should be created before implementing Prisma models.
 
@@ -436,7 +485,7 @@ Start with the foundation and expand the schema as features are implemented.
 
 ---
 
-# 14. Authentication Architecture
+## 14. Authentication Architecture
 
 Authentication should be designed before implementing the remaining platform features.
 
@@ -480,7 +529,7 @@ Document:
 
 ---
 
-# 15. Multi-Tenancy
+## 15. Multi-Tenancy
 
 Multi-tenancy is a core architectural requirement.
 
@@ -524,11 +573,11 @@ workspaceId
 
 ---
 
-# 16. Important Database Separation
+## 16. Important Database Separation
 
 The BaaS conceptually contains two different categories of data.
 
-## 16.1 Platform Database
+### 16.1 Platform Database
 
 The platform database stores information about the BaaS itself.
 
@@ -545,7 +594,7 @@ Usage
 Audit Logs
 ```
 
-## 16.2 Customer / Project Data
+### 16.2 Customer / Project Data
 
 Customer databases contain application data created by developers.
 
@@ -580,7 +629,7 @@ This distinction is critical when implementing database management and automatic
 
 ---
 
-# 17. ORM Strategy
+## 17. ORM Strategy
 
 Use:
 
@@ -610,7 +659,7 @@ This keeps the platform schema strongly typed while allowing customers to dynami
 
 ---
 
-# 18. Phase 4 — Infrastructure Foundation
+## 18. Phase 4 — Infrastructure Foundation
 
 Use Docker Compose for development infrastructure.
 
@@ -632,7 +681,7 @@ Later, application containers can be introduced when needed.
 
 ---
 
-# 19. Environment Configuration
+## 19. Environment Configuration
 
 Create:
 
@@ -667,7 +716,7 @@ Every environment variable should be documented.
 
 ---
 
-# 20. Phase 5 — Code Quality
+## 20. Phase 5 — Code Quality
 
 Configure these before significant feature development:
 
@@ -695,7 +744,7 @@ commit
 
 ---
 
-# 21. Git Conventions
+## 21. Git Conventions
 
 Use Conventional Commits.
 
@@ -726,11 +775,11 @@ main
 
 ---
 
-# 22. Phase 6 — Testing and Quality
+## 22. Phase 6 — Testing and Quality
 
 Testing should focus on business-critical behavior rather than trivial code.
 
-## Unit Testing
+### Unit Testing
 
 Use:
 
@@ -748,7 +797,7 @@ Focus on:
 * Validation
 * AI transformation logic
 
-## API / Integration Testing
+### API / Integration Testing
 
 Use:
 
@@ -765,7 +814,7 @@ Test:
 * Database operations
 * Generated APIs
 
-## E2E Testing
+### E2E Testing
 
 Use:
 
@@ -795,7 +844,7 @@ Consume API
 
 ---
 
-# 23. Tenant Isolation Testing
+## 23. Tenant Isolation Testing
 
 Tenant isolation is one of the most important security requirements.
 
@@ -822,7 +871,7 @@ Tests should verify:
 
 ---
 
-# 24. Audit Logging
+## 24. Audit Logging
 
 Add an `AuditLog` system early.
 
@@ -864,7 +913,7 @@ Audit logging helps with:
 
 ---
 
-# 25. Observability
+## 25. Observability
 
 Implement basic observability early.
 
@@ -890,7 +939,7 @@ These are not required for the initial MVP.
 
 ---
 
-# 26. CI Pipeline
+## 26. CI Pipeline
 
 GitHub Actions should initially perform:
 
@@ -925,11 +974,11 @@ Deployment automation does not need to be implemented on day one.
 
 ---
 
-# 27. Phase 7 — Feature Development
+## 27. Phase 7 — Feature Development
 
 Features should be implemented in dependency order.
 
-## Feature 1 — Identity & Tenant Foundation
+### Feature 1 — Identity & Tenant Foundation
 
 Build:
 
@@ -963,7 +1012,7 @@ Required functionality:
 
 ---
 
-# 28. Feature 2 — Workspace Management
+## 28. Feature 2 — Workspace Management
 
 Implement:
 
@@ -992,7 +1041,7 @@ workspaceId
 
 ---
 
-# 29. Feature 3 — Database Management
+## 29. Feature 3 — Database Management
 
 Implement the ability for developers to:
 
@@ -1012,7 +1061,7 @@ This is where the distinction between the platform database and customer data be
 
 ---
 
-# 30. Feature 4 — Automatic REST API Generation
+## 30. Feature 4 — Automatic REST API Generation
 
 The platform should generate APIs from customer database schemas.
 
@@ -1056,7 +1105,7 @@ Generated APIs should include:
 
 ---
 
-# 31. Feature 5 — Realtime
+## 31. Feature 5 — Realtime
 
 Implement realtime events using:
 
@@ -1088,7 +1137,7 @@ Redis can later be used for coordination when multiple backend instances exist.
 
 ---
 
-# 32. Feature 6 — File Storage
+## 32. Feature 6 — File Storage
 
 Use:
 
@@ -1124,7 +1173,7 @@ PostgreSQL should not be used as the primary storage location for large files.
 
 ---
 
-# 33. Feature 7 — Server-Side Functions
+## 33. Feature 7 — Server-Side Functions
 
 Allow developers to define custom backend logic.
 
@@ -1146,7 +1195,7 @@ This should initially be treated as a secondary/stretch feature because secure a
 
 ---
 
-# 34. Feature 8 — Monitoring and Usage
+## 34. Feature 8 — Monitoring and Usage
 
 Track metrics such as:
 
@@ -1183,7 +1232,7 @@ High-frequency usage aggregation can later be moved to asynchronous jobs.
 
 ---
 
-# 35. Feature 9 — AI Backend Assistant
+## 35. Feature 9 — AI Backend Assistant
 
 The AI assistant should be implemented after the core BaaS infrastructure is stable.
 
@@ -1243,7 +1292,7 @@ The backend then validates and authorizes the operation before executing it.
 
 ---
 
-# 36. Recommended Feature Order
+## 36. Recommended Feature Order
 
 The final implementation order is:
 
@@ -1283,7 +1332,7 @@ The foundation should come first.
 
 ---
 
-# 37. Final Development Roadmap
+## 37. Final Development Roadmap
 
 ```text
 PHASE 1 — PRODUCT
@@ -1374,7 +1423,7 @@ PHASE 7 — POLISH
 
 ---
 
-# 38. Core Development Rule
+## 38. Core Development Rule
 
 The project should follow:
 
@@ -1428,7 +1477,7 @@ This workflow should be maintained throughout the project.
 
 ---
 
-# 39. Architecture Goal
+## 39. Architecture Goal
 
 The objective is **not** to build the most complicated system possible.
 
